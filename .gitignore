@@ -12,7 +12,7 @@ sim_out_gazebo/
 
 # Large media (GitHub warns above 50 MB and rejects files above 100 MB)
 assets/Animation.gif
-autodna-nano\assets\Auto-dna.mp4
+assets/Auto-dna.mp4
 
 # CAD / editor backups
 *.bak
