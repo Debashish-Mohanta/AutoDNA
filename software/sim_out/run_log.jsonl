@@ -1,0 +1,135 @@
+{"step": 0, "op": "set_temp", "spec": {"op": "set_temp", "block": 25, "cold": 6}, "t_sim_min": 0.0, "wall": "2026-11-23T18:17:59"}
+{"step": 1, "op": "wait_temp", "spec": {"op": "wait_temp", "cold_max": 10}, "t_sim_min": 0.0, "wall": "2026-11-23T18:17:59"}
+{"step": 2, "op": "user_check", "spec": {"op": "user_check", "msg": "Confirm: 4 sample tubes open in S2, LoBind tubes open in S3, reservoir filled per setup sheet, tip racks full, waste bottle empty."}, "t_sim_min": 2.84, "wall": "2026-11-23T18:17:59"}
+{"step": 3, "op": "transfer", "spec": {"op": "transfer", "reagent": "lysis_pk", "ul": "{lysis_ul}", "tips": "std", "new_tip": "per_sample", "lclass": "viscous_lysis", "dispense_at": "top"}, "t_sim_min": 2.84, "wall": "2026-11-23T18:17:59"}
+{"step": 4, "op": "mix", "spec": {"op": "mix", "ul": 150, "cycles": 5, "tips": "wide", "lclass": "hmw_lysate", "new_tip": "per_sample"}, "t_sim_min": 4.09, "wall": "2026-11-23T18:17:59"}
+{"step": 5, "op": "set_temp", "spec": {"op": "set_temp", "block": "{lysis_temp}"}, "t_sim_min": 5.17, "wall": "2026-11-23T18:17:59"}
+{"step": 6, "op": "wait_temp", "spec": {"op": "wait_temp", "block_min": "{lysis_temp - 1}"}, "t_sim_min": 5.17, "wall": "2026-11-23T18:17:59"}
+{"step": 7, "op": "incubate", "spec": {"op": "incubate", "min": "{lysis_min}"}, "t_sim_min": 10.34, "wall": "2026-11-23T18:17:59"}
+{"step": 8, "op": "set_temp", "spec": {"op": "set_temp", "block": 25}, "t_sim_min": 25.34, "wall": "2026-11-23T18:17:59"}
+{"step": 9, "op": "wait_temp", "spec": {"op": "wait_temp", "block_max": 32}, "t_sim_min": 25.34, "wall": "2026-11-23T18:17:59"}
+{"step": 10, "op": "transfer", "spec": {"op": "transfer", "reagent": "bead_bind", "ul": "{bind_ul}", "tips": "std", "new_tip": "per_sample", "lclass": "beads", "dispense_at": "top"}, "t_sim_min": 27.59, "wall": "2026-11-23T18:17:59"}
+{"step": 11, "op": "mix", "spec": {"op": "mix", "ul": 300, "cycles": 8, "tips": "wide", "lclass": "hmw_lysate", "new_tip": "per_sample"}, "t_sim_min": 29.3, "wall": "2026-11-23T18:17:59"}
+{"step": 12, "op": "incubate", "spec": {"op": "incubate", "min": "{bind_min}"}, "t_sim_min": 30.62, "wall": "2026-11-23T18:17:59"}
+{"step": 13, "op": "magnet", "spec": {"op": "magnet", "engage": true, "min": "{capture_min}"}, "t_sim_min": 35.62, "wall": "2026-11-23T18:17:59"}
+{"step": 14, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 800, "tips": "std", "lclass": "viscous_lysis"}, "t_sim_min": 38.62, "wall": "2026-11-23T18:17:59"}
+{"step": 15, "op": "magnet", "spec": {"op": "magnet", "engage": false}, "t_sim_min": 40.04, "wall": "2026-11-23T18:17:59"}
+{"step": 16, "op": "transfer", "spec": {"op": "transfer", "reagent": "wash1", "ul": "{wash_ul}", "tips": "std", "new_tip": "once", "lclass": "aqueous", "dispense_at": "top"}, "t_sim_min": 40.04, "wall": "2026-11-23T18:17:59"}
+{"step": 17, "op": "mix", "spec": {"op": "mix", "ul": 300, "cycles": 5, "tips": "wide", "lclass": "hmw_lysate", "new_tip": "per_sample"}, "t_sim_min": 40.83, "wall": "2026-11-23T18:17:59"}
+{"step": 18, "op": "magnet", "spec": {"op": "magnet", "engage": true, "min": 2}, "t_sim_min": 41.91, "wall": "2026-11-23T18:17:59"}
+{"step": 19, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 550, "tips": "std", "lclass": "aqueous"}, "t_sim_min": 43.91, "wall": "2026-11-23T18:17:59"}
+{"step": 20, "op": "magnet", "spec": {"op": "magnet", "engage": false}, "t_sim_min": 45.22, "wall": "2026-11-23T18:17:59"}
+{"step": 21, "op": "transfer", "spec": {"op": "transfer", "reagent": "wash2", "ul": "{wash_ul}", "tips": "std", "new_tip": "once", "lclass": "aqueous", "dispense_at": "top"}, "t_sim_min": 45.22, "wall": "2026-11-23T18:17:59"}
+{"step": 22, "op": "mix", "spec": {"op": "mix", "ul": 300, "cycles": 5, "tips": "wide", "lclass": "hmw_lysate", "new_tip": "per_sample"}, "t_sim_min": 46.02, "wall": "2026-11-23T18:17:59"}
+{"step": 23, "op": "magnet", "spec": {"op": "magnet", "engage": true, "min": 2}, "t_sim_min": 47.1, "wall": "2026-11-23T18:17:59"}
+{"step": 24, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 550, "tips": "std", "lclass": "aqueous"}, "t_sim_min": 49.1, "wall": "2026-11-23T18:17:59"}
+{"step": 25, "op": "transfer", "spec": {"op": "transfer", "reagent": "ethanol80", "ul": "{etoh_ul}", "tips": "std", "new_tip": "once", "lclass": "ethanol", "dispense_at": "wall_away_from_magnet"}, "t_sim_min": 50.41, "wall": "2026-11-23T18:17:59"}
+{"step": 26, "op": "incubate", "spec": {"op": "incubate", "min": 0.5}, "t_sim_min": 51.37, "wall": "2026-11-23T18:17:59"}
+{"step": 27, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 550, "tips": "std", "lclass": "ethanol"}, "t_sim_min": 51.87, "wall": "2026-11-23T18:17:59"}
+{"step": 28, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 30, "tips": "std", "lclass": "ethanol", "z_offset": 0.3}, "t_sim_min": 53.18, "wall": "2026-11-23T18:17:59"}
+{"step": 29, "op": "incubate", "spec": {"op": "incubate", "min": "{dry_min}"}, "t_sim_min": 54.49, "wall": "2026-11-23T18:17:59"}
+{"step": 30, "op": "magnet", "spec": {"op": "magnet", "engage": false}, "t_sim_min": 58.49, "wall": "2026-11-23T18:17:59"}
+{"step": 31, "op": "transfer", "spec": {"op": "transfer", "reagent": "eb", "ul": "{eb_ul}", "tips": "std", "new_tip": "once", "lclass": "aqueous", "dispense_at": "pellet"}, "t_sim_min": 58.49, "wall": "2026-11-23T18:17:59"}
+{"step": 32, "op": "set_temp", "spec": {"op": "set_temp", "block": "{elute_temp}"}, "t_sim_min": 59.73, "wall": "2026-11-23T18:17:59"}
+{"step": 33, "op": "wait_temp", "spec": {"op": "wait_temp", "block_min": "{elute_temp - 1}"}, "t_sim_min": 59.73, "wall": "2026-11-23T18:17:59"}
+{"step": 34, "op": "incubate", "spec": {"op": "incubate", "min": "{elute_min / 2}"}, "t_sim_min": 63.48, "wall": "2026-11-23T18:17:59"}
+{"step": 35, "op": "mix", "spec": {"op": "mix", "ul": 40, "cycles": 3, "tips": "wide", "lclass": "eluate", "new_tip": "per_sample"}, "t_sim_min": 68.48, "wall": "2026-11-23T18:17:59"}
+{"step": 36, "op": "incubate", "spec": {"op": "incubate", "min": "{elute_min / 2}"}, "t_sim_min": 69.4, "wall": "2026-11-23T18:17:59"}
+{"step": 37, "op": "magnet", "spec": {"op": "magnet", "engage": true, "min": 2}, "t_sim_min": 74.4, "wall": "2026-11-23T18:17:59"}
+{"step": 38, "op": "transfer_eluate", "spec": {"op": "transfer_eluate", "ul": "{transfer_ul}", "tips": "wide", "lclass": "eluate"}, "t_sim_min": 76.4, "wall": "2026-11-23T18:17:59"}
+{"event": "eluate", "sample": "HK2_ctrl", "src": "S2-1", "dst": "S3-1", "t_sim_min": 76.75, "wall": "2026-11-23T18:17:59"}
+{"event": "eluate", "sample": "HK2_TGFb", "src": "S2-2", "dst": "S3-2", "t_sim_min": 77.1, "wall": "2026-11-23T18:17:59"}
+{"event": "eluate", "sample": "KO_org_d14", "src": "S2-3", "dst": "S3-3", "t_sim_min": 77.46, "wall": "2026-11-23T18:17:59"}
+{"event": "eluate", "sample": "WT_org_d14", "src": "S2-4", "dst": "S3-4", "t_sim_min": 77.81, "wall": "2026-11-23T18:17:59"}
+{"step": 39, "op": "set_temp", "spec": {"op": "set_temp", "block": 0, "cold": 6}, "t_sim_min": 77.81, "wall": "2026-11-23T18:17:59"}
+{"step": 40, "op": "user_check", "spec": {"op": "user_check", "msg": "Extraction done. Close tubes. QC: Qubit dsDNA BR, NanoDrop 260/280 & 260/230, fragment length (TapeStation gDNA / Femto Pulse). Then manual library prep."}, "t_sim_min": 77.81, "wall": "2026-11-23T18:17:59"}
+{"step": 0, "op": "set_temp", "spec": {"op": "set_temp", "block": 25, "cold": 6}, "t_sim_min": 0.0, "wall": "2026-11-23T18:59:35"}
+{"step": 1, "op": "wait_temp", "spec": {"op": "wait_temp", "cold_max": 10}, "t_sim_min": 0.0, "wall": "2026-11-23T18:59:35"}
+{"step": 2, "op": "user_check", "spec": {"op": "user_check", "msg": "Confirm: 4 sample tubes open in S2, LoBind tubes open in S3, reservoir filled per setup sheet, tip racks full, waste bottle empty."}, "t_sim_min": 2.84, "wall": "2026-11-23T18:59:35"}
+{"step": 3, "op": "transfer", "spec": {"op": "transfer", "reagent": "lysis_pk", "ul": "{lysis_ul}", "tips": "std", "new_tip": "per_sample", "lclass": "viscous_lysis", "dispense_at": "top"}, "t_sim_min": 2.84, "wall": "2026-11-23T18:59:35"}
+{"step": 4, "op": "mix", "spec": {"op": "mix", "ul": 150, "cycles": 5, "tips": "wide", "lclass": "hmw_lysate", "new_tip": "per_sample"}, "t_sim_min": 4.09, "wall": "2026-11-23T18:59:35"}
+{"step": 5, "op": "set_temp", "spec": {"op": "set_temp", "block": "{lysis_temp}"}, "t_sim_min": 5.17, "wall": "2026-11-23T18:59:35"}
+{"step": 6, "op": "wait_temp", "spec": {"op": "wait_temp", "block_min": "{lysis_temp - 1}"}, "t_sim_min": 5.17, "wall": "2026-11-23T18:59:35"}
+{"step": 7, "op": "incubate", "spec": {"op": "incubate", "min": "{lysis_min}"}, "t_sim_min": 10.34, "wall": "2026-11-23T18:59:35"}
+{"step": 8, "op": "set_temp", "spec": {"op": "set_temp", "block": 25}, "t_sim_min": 25.34, "wall": "2026-11-23T18:59:35"}
+{"step": 9, "op": "wait_temp", "spec": {"op": "wait_temp", "block_max": 32}, "t_sim_min": 25.34, "wall": "2026-11-23T18:59:35"}
+{"step": 10, "op": "transfer", "spec": {"op": "transfer", "reagent": "bead_bind", "ul": "{bind_ul}", "tips": "std", "new_tip": "per_sample", "lclass": "beads", "dispense_at": "top"}, "t_sim_min": 27.59, "wall": "2026-11-23T18:59:35"}
+{"step": 11, "op": "mix", "spec": {"op": "mix", "ul": 300, "cycles": 8, "tips": "wide", "lclass": "hmw_lysate", "new_tip": "per_sample"}, "t_sim_min": 29.3, "wall": "2026-11-23T18:59:35"}
+{"step": 12, "op": "incubate", "spec": {"op": "incubate", "min": "{bind_min}"}, "t_sim_min": 30.62, "wall": "2026-11-23T18:59:35"}
+{"step": 13, "op": "magnet", "spec": {"op": "magnet", "engage": true, "min": "{capture_min}"}, "t_sim_min": 35.62, "wall": "2026-11-23T18:59:35"}
+{"step": 14, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 800, "tips": "std", "lclass": "viscous_lysis"}, "t_sim_min": 38.62, "wall": "2026-11-23T18:59:35"}
+{"step": 15, "op": "magnet", "spec": {"op": "magnet", "engage": false}, "t_sim_min": 40.04, "wall": "2026-11-23T18:59:35"}
+{"step": 16, "op": "transfer", "spec": {"op": "transfer", "reagent": "wash1", "ul": "{wash_ul}", "tips": "std", "new_tip": "once", "lclass": "aqueous", "dispense_at": "top"}, "t_sim_min": 40.04, "wall": "2026-11-23T18:59:35"}
+{"step": 17, "op": "mix", "spec": {"op": "mix", "ul": 300, "cycles": 5, "tips": "wide", "lclass": "hmw_lysate", "new_tip": "per_sample"}, "t_sim_min": 40.83, "wall": "2026-11-23T18:59:35"}
+{"step": 18, "op": "magnet", "spec": {"op": "magnet", "engage": true, "min": 2}, "t_sim_min": 41.91, "wall": "2026-11-23T18:59:35"}
+{"step": 19, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 550, "tips": "std", "lclass": "aqueous"}, "t_sim_min": 43.91, "wall": "2026-11-23T18:59:35"}
+{"step": 20, "op": "magnet", "spec": {"op": "magnet", "engage": false}, "t_sim_min": 45.22, "wall": "2026-11-23T18:59:35"}
+{"step": 21, "op": "transfer", "spec": {"op": "transfer", "reagent": "wash2", "ul": "{wash_ul}", "tips": "std", "new_tip": "once", "lclass": "aqueous", "dispense_at": "top"}, "t_sim_min": 45.22, "wall": "2026-11-23T18:59:35"}
+{"step": 22, "op": "mix", "spec": {"op": "mix", "ul": 300, "cycles": 5, "tips": "wide", "lclass": "hmw_lysate", "new_tip": "per_sample"}, "t_sim_min": 46.02, "wall": "2026-11-23T18:59:35"}
+{"step": 23, "op": "magnet", "spec": {"op": "magnet", "engage": true, "min": 2}, "t_sim_min": 47.1, "wall": "2026-11-23T18:59:35"}
+{"step": 24, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 550, "tips": "std", "lclass": "aqueous"}, "t_sim_min": 49.1, "wall": "2026-11-23T18:59:35"}
+{"step": 25, "op": "transfer", "spec": {"op": "transfer", "reagent": "ethanol80", "ul": "{etoh_ul}", "tips": "std", "new_tip": "once", "lclass": "ethanol", "dispense_at": "wall_away_from_magnet"}, "t_sim_min": 50.41, "wall": "2026-11-23T18:59:35"}
+{"step": 26, "op": "incubate", "spec": {"op": "incubate", "min": 0.5}, "t_sim_min": 51.37, "wall": "2026-11-23T18:59:35"}
+{"step": 27, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 550, "tips": "std", "lclass": "ethanol"}, "t_sim_min": 51.87, "wall": "2026-11-23T18:59:35"}
+{"step": 28, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 30, "tips": "std", "lclass": "ethanol", "z_offset": 0.3}, "t_sim_min": 53.18, "wall": "2026-11-23T18:59:35"}
+{"step": 29, "op": "incubate", "spec": {"op": "incubate", "min": "{dry_min}"}, "t_sim_min": 54.49, "wall": "2026-11-23T18:59:35"}
+{"step": 30, "op": "magnet", "spec": {"op": "magnet", "engage": false}, "t_sim_min": 58.49, "wall": "2026-11-23T18:59:35"}
+{"step": 31, "op": "transfer", "spec": {"op": "transfer", "reagent": "eb", "ul": "{eb_ul}", "tips": "std", "new_tip": "once", "lclass": "aqueous", "dispense_at": "pellet"}, "t_sim_min": 58.49, "wall": "2026-11-23T18:59:35"}
+{"step": 32, "op": "set_temp", "spec": {"op": "set_temp", "block": "{elute_temp}"}, "t_sim_min": 59.73, "wall": "2026-11-23T18:59:35"}
+{"step": 33, "op": "wait_temp", "spec": {"op": "wait_temp", "block_min": "{elute_temp - 1}"}, "t_sim_min": 59.73, "wall": "2026-11-23T18:59:35"}
+{"step": 34, "op": "incubate", "spec": {"op": "incubate", "min": "{elute_min / 2}"}, "t_sim_min": 63.48, "wall": "2026-11-23T18:59:35"}
+{"step": 35, "op": "mix", "spec": {"op": "mix", "ul": 40, "cycles": 3, "tips": "wide", "lclass": "eluate", "new_tip": "per_sample"}, "t_sim_min": 68.48, "wall": "2026-11-23T18:59:35"}
+{"step": 36, "op": "incubate", "spec": {"op": "incubate", "min": "{elute_min / 2}"}, "t_sim_min": 69.4, "wall": "2026-11-23T18:59:35"}
+{"step": 37, "op": "magnet", "spec": {"op": "magnet", "engage": true, "min": 2}, "t_sim_min": 74.4, "wall": "2026-11-23T18:59:35"}
+{"step": 38, "op": "transfer_eluate", "spec": {"op": "transfer_eluate", "ul": "{transfer_ul}", "tips": "wide", "lclass": "eluate"}, "t_sim_min": 76.4, "wall": "2026-11-23T18:59:35"}
+{"event": "eluate", "sample": "HK2_ctrl", "src": "S2-1", "dst": "S3-1", "t_sim_min": 76.75, "wall": "2026-11-23T18:59:35"}
+{"event": "eluate", "sample": "HK2_TGFb", "src": "S2-2", "dst": "S3-2", "t_sim_min": 77.1, "wall": "2026-11-23T18:59:35"}
+{"event": "eluate", "sample": "KO_org_d14", "src": "S2-3", "dst": "S3-3", "t_sim_min": 77.46, "wall": "2026-11-23T18:59:35"}
+{"event": "eluate", "sample": "WT_org_d14", "src": "S2-4", "dst": "S3-4", "t_sim_min": 77.81, "wall": "2026-11-23T18:59:35"}
+{"step": 39, "op": "set_temp", "spec": {"op": "set_temp", "block": 0, "cold": 6}, "t_sim_min": 77.81, "wall": "2026-11-23T18:59:35"}
+{"step": 40, "op": "user_check", "spec": {"op": "user_check", "msg": "Extraction done. Close tubes. QC: Qubit dsDNA BR, NanoDrop 260/280 & 260/230, fragment length (TapeStation gDNA / Femto Pulse). Then manual library prep."}, "t_sim_min": 77.81, "wall": "2026-11-23T18:59:35"}
+{"step": 0, "op": "set_temp", "spec": {"op": "set_temp", "block": 25, "cold": 6}, "t_sim_min": 0.0, "wall": "2026-11-23T19:25:25"}
+{"step": 1, "op": "wait_temp", "spec": {"op": "wait_temp", "cold_max": 10}, "t_sim_min": 0.0, "wall": "2026-11-23T19:25:25"}
+{"step": 2, "op": "user_check", "spec": {"op": "user_check", "msg": "Confirm: 4 sample tubes open in S2, LoBind tubes open in S3, reservoir filled per setup sheet, tip racks full, waste bottle empty."}, "t_sim_min": 2.84, "wall": "2026-11-23T19:25:25"}
+{"step": 3, "op": "transfer", "spec": {"op": "transfer", "reagent": "lysis_pk", "ul": "{lysis_ul}", "tips": "std", "new_tip": "per_sample", "lclass": "viscous_lysis", "dispense_at": "top"}, "t_sim_min": 2.84, "wall": "2026-11-23T19:25:25"}
+{"step": 4, "op": "mix", "spec": {"op": "mix", "ul": 150, "cycles": 5, "tips": "wide", "lclass": "hmw_lysate", "new_tip": "per_sample"}, "t_sim_min": 4.09, "wall": "2026-11-23T19:25:25"}
+{"step": 5, "op": "set_temp", "spec": {"op": "set_temp", "block": "{lysis_temp}"}, "t_sim_min": 5.17, "wall": "2026-11-23T19:25:25"}
+{"step": 6, "op": "wait_temp", "spec": {"op": "wait_temp", "block_min": "{lysis_temp - 1}"}, "t_sim_min": 5.17, "wall": "2026-11-23T19:25:25"}
+{"step": 7, "op": "incubate", "spec": {"op": "incubate", "min": "{lysis_min}"}, "t_sim_min": 10.34, "wall": "2026-11-23T19:25:25"}
+{"step": 8, "op": "set_temp", "spec": {"op": "set_temp", "block": 25}, "t_sim_min": 25.34, "wall": "2026-11-23T19:25:25"}
+{"step": 9, "op": "wait_temp", "spec": {"op": "wait_temp", "block_max": 32}, "t_sim_min": 25.34, "wall": "2026-11-23T19:25:25"}
+{"step": 10, "op": "transfer", "spec": {"op": "transfer", "reagent": "bead_bind", "ul": "{bind_ul}", "tips": "std", "new_tip": "per_sample", "lclass": "beads", "dispense_at": "top"}, "t_sim_min": 27.59, "wall": "2026-11-23T19:25:25"}
+{"step": 11, "op": "mix", "spec": {"op": "mix", "ul": 300, "cycles": 8, "tips": "wide", "lclass": "hmw_lysate", "new_tip": "per_sample"}, "t_sim_min": 29.3, "wall": "2026-11-23T19:25:25"}
+{"step": 12, "op": "incubate", "spec": {"op": "incubate", "min": "{bind_min}"}, "t_sim_min": 30.62, "wall": "2026-11-23T19:25:25"}
+{"step": 13, "op": "magnet", "spec": {"op": "magnet", "engage": true, "min": "{capture_min}"}, "t_sim_min": 35.62, "wall": "2026-11-23T19:25:25"}
+{"step": 14, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 800, "tips": "std", "lclass": "viscous_lysis"}, "t_sim_min": 38.62, "wall": "2026-11-23T19:25:25"}
+{"step": 15, "op": "magnet", "spec": {"op": "magnet", "engage": false}, "t_sim_min": 40.04, "wall": "2026-11-23T19:25:25"}
+{"step": 16, "op": "transfer", "spec": {"op": "transfer", "reagent": "wash1", "ul": "{wash_ul}", "tips": "std", "new_tip": "once", "lclass": "aqueous", "dispense_at": "top"}, "t_sim_min": 40.04, "wall": "2026-11-23T19:25:25"}
+{"step": 17, "op": "mix", "spec": {"op": "mix", "ul": 300, "cycles": 5, "tips": "wide", "lclass": "hmw_lysate", "new_tip": "per_sample"}, "t_sim_min": 40.83, "wall": "2026-11-23T19:25:25"}
+{"step": 18, "op": "magnet", "spec": {"op": "magnet", "engage": true, "min": 2}, "t_sim_min": 41.91, "wall": "2026-11-23T19:25:25"}
+{"step": 19, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 550, "tips": "std", "lclass": "aqueous"}, "t_sim_min": 43.91, "wall": "2026-11-23T19:25:25"}
+{"step": 20, "op": "magnet", "spec": {"op": "magnet", "engage": false}, "t_sim_min": 45.22, "wall": "2026-11-23T19:25:25"}
+{"step": 21, "op": "transfer", "spec": {"op": "transfer", "reagent": "wash2", "ul": "{wash_ul}", "tips": "std", "new_tip": "once", "lclass": "aqueous", "dispense_at": "top"}, "t_sim_min": 45.22, "wall": "2026-11-23T19:25:25"}
+{"step": 22, "op": "mix", "spec": {"op": "mix", "ul": 300, "cycles": 5, "tips": "wide", "lclass": "hmw_lysate", "new_tip": "per_sample"}, "t_sim_min": 46.02, "wall": "2026-11-23T19:25:25"}
+{"step": 23, "op": "magnet", "spec": {"op": "magnet", "engage": true, "min": 2}, "t_sim_min": 47.1, "wall": "2026-11-23T19:25:25"}
+{"step": 24, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 550, "tips": "std", "lclass": "aqueous"}, "t_sim_min": 49.1, "wall": "2026-11-23T19:25:25"}
+{"step": 25, "op": "transfer", "spec": {"op": "transfer", "reagent": "ethanol80", "ul": "{etoh_ul}", "tips": "std", "new_tip": "once", "lclass": "ethanol", "dispense_at": "wall_away_from_magnet"}, "t_sim_min": 50.41, "wall": "2026-11-23T19:25:25"}
+{"step": 26, "op": "incubate", "spec": {"op": "incubate", "min": 0.5}, "t_sim_min": 51.37, "wall": "2026-11-23T19:25:25"}
+{"step": 27, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 550, "tips": "std", "lclass": "ethanol"}, "t_sim_min": 51.87, "wall": "2026-11-23T19:25:25"}
+{"step": 28, "op": "remove_supernatant", "spec": {"op": "remove_supernatant", "ul": 30, "tips": "std", "lclass": "ethanol", "z_offset": 0.3}, "t_sim_min": 53.18, "wall": "2026-11-23T19:25:25"}
+{"step": 29, "op": "incubate", "spec": {"op": "incubate", "min": "{dry_min}"}, "t_sim_min": 54.49, "wall": "2026-11-23T19:25:25"}
+{"step": 30, "op": "magnet", "spec": {"op": "magnet", "engage": false}, "t_sim_min": 58.49, "wall": "2026-11-23T19:25:25"}
+{"step": 31, "op": "transfer", "spec": {"op": "transfer", "reagent": "eb", "ul": "{eb_ul}", "tips": "std", "new_tip": "once", "lclass": "aqueous", "dispense_at": "pellet"}, "t_sim_min": 58.49, "wall": "2026-11-23T19:25:25"}
+{"step": 32, "op": "set_temp", "spec": {"op": "set_temp", "block": "{elute_temp}"}, "t_sim_min": 59.73, "wall": "2026-11-23T19:25:25"}
+{"step": 33, "op": "wait_temp", "spec": {"op": "wait_temp", "block_min": "{elute_temp - 1}"}, "t_sim_min": 59.73, "wall": "2026-11-23T19:25:25"}
+{"step": 34, "op": "incubate", "spec": {"op": "incubate", "min": "{elute_min / 2}"}, "t_sim_min": 63.48, "wall": "2026-11-23T19:25:25"}
+{"step": 35, "op": "mix", "spec": {"op": "mix", "ul": 40, "cycles": 3, "tips": "wide", "lclass": "eluate", "new_tip": "per_sample"}, "t_sim_min": 68.48, "wall": "2026-11-23T19:25:25"}
+{"step": 36, "op": "incubate", "spec": {"op": "incubate", "min": "{elute_min / 2}"}, "t_sim_min": 69.4, "wall": "2026-11-23T19:25:25"}
+{"step": 37, "op": "magnet", "spec": {"op": "magnet", "engage": true, "min": 2}, "t_sim_min": 74.4, "wall": "2026-11-23T19:25:25"}
+{"step": 38, "op": "transfer_eluate", "spec": {"op": "transfer_eluate", "ul": "{transfer_ul}", "tips": "wide", "lclass": "eluate"}, "t_sim_min": 76.4, "wall": "2026-11-23T19:25:25"}
+{"event": "eluate", "sample": "HK2_ctrl", "src": "S2-1", "dst": "S3-1", "t_sim_min": 76.75, "wall": "2026-11-23T19:25:25"}
+{"event": "eluate", "sample": "HK2_TGFb", "src": "S2-2", "dst": "S3-2", "t_sim_min": 77.1, "wall": "2026-11-23T19:25:25"}
+{"event": "eluate", "sample": "KO_org_d14", "src": "S2-3", "dst": "S3-3", "t_sim_min": 77.46, "wall": "2026-11-23T19:25:25"}
+{"event": "eluate", "sample": "WT_org_d14", "src": "S2-4", "dst": "S3-4", "t_sim_min": 77.81, "wall": "2026-11-23T19:25:25"}
+{"step": 39, "op": "set_temp", "spec": {"op": "set_temp", "block": 0, "cold": 6}, "t_sim_min": 77.81, "wall": "2026-11-23T19:25:25"}
+{"step": 40, "op": "user_check", "spec": {"op": "user_check", "msg": "Extraction done. Close tubes. QC: Qubit dsDNA BR, NanoDrop 260/280 & 260/230, fragment length (TapeStation gDNA / Femto Pulse). Then manual library prep."}, "t_sim_min": 77.81, "wall": "2026-11-23T19:25:25"}

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Simulation output
+sim_out_gazebo/
+*.log
+
+# Large media (GitHub warns above 50 MB and rejects files above 100 MB)
+assets/Animation.gif
+autodna-nano\assets\Auto-dna.mp4
+
+# CAD / editor backups
+*.bak
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local secrets
+.env

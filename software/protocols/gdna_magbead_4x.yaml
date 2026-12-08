@@ -1,0 +1,78 @@
+# AutoDNA-Nano — automated magnetic-bead gDNA extraction, 4 samples
+# INPUT : ~0.5–1 x 10^6 cultured mammalian cells (or organoid cells released from
+#         matrix and pelleted) resuspended in 200 uL PBS in a 2.0 mL Safe-Lock tube,
+#         lids open, in S2 positions 1–4.
+# OUTPUT: ~55 uL gDNA in 1.5 mL LoBind tubes, S3 positions 1–4, held at 6 degC.
+#
+# !! TEMPLATE VOLUMES. Replace every volume/time with the IFU of the bead kit you
+# !! validate (e.g. a silica-magnetic HMW kit). Keep the step STRUCTURE.
+name: gDNA magbead extraction x4
+version: A
+samples: 4
+params:
+  lysis_ul: 220          # lysis buffer + proteinase K master mix
+  lysis_temp: 56
+  lysis_min: 15
+  bind_ul: 360           # bead/binding mix
+  bind_min: 5
+  capture_min: 3
+  wash_ul: 500
+  etoh_ul: 500
+  dry_min: 4             # do NOT over-dry: HMW DNA elutes poorly from cracked pellets
+  eb_ul: 60
+  elute_temp: 37
+  elute_min: 10
+  transfer_ul: 55
+
+steps:
+  - {op: set_temp, block: 25, cold: 6}
+  - {op: wait_temp, cold_max: 10}
+  - {op: user_check, msg: "Confirm: 4 sample tubes open in S2, LoBind tubes open in S3, reservoir filled per setup sheet, tip racks full, waste bottle empty."}
+
+  # ---- Lysis ----
+  - {op: transfer, reagent: lysis_pk, ul: "{lysis_ul}", tips: std, new_tip: per_sample, lclass: viscous_lysis, dispense_at: top}
+  - {op: mix, ul: 150, cycles: 5, tips: wide, lclass: hmw_lysate, new_tip: per_sample}
+  - {op: set_temp, block: "{lysis_temp}"}
+  - {op: wait_temp, block_min: "{lysis_temp - 1}"}
+  - {op: incubate, min: "{lysis_min}"}
+  - {op: set_temp, block: 25}
+  - {op: wait_temp, block_max: 32}
+
+  # ---- Bind ----
+  - {op: transfer, reagent: bead_bind, ul: "{bind_ul}", tips: std, new_tip: per_sample, lclass: beads, dispense_at: top}
+  - {op: mix, ul: 300, cycles: 8, tips: wide, lclass: hmw_lysate, new_tip: per_sample}
+  - {op: incubate, min: "{bind_min}"}
+  - {op: magnet, engage: true, min: "{capture_min}"}
+  - {op: remove_supernatant, ul: 800, tips: std, lclass: viscous_lysis}
+
+  # ---- Wash 1 / Wash 2 (off-magnet resuspension) ----
+  - {op: magnet, engage: false}
+  - {op: transfer, reagent: wash1, ul: "{wash_ul}", tips: std, new_tip: once, lclass: aqueous, dispense_at: top}
+  - {op: mix, ul: 300, cycles: 5, tips: wide, lclass: hmw_lysate, new_tip: per_sample}
+  - {op: magnet, engage: true, min: 2}
+  - {op: remove_supernatant, ul: 550, tips: std, lclass: aqueous}
+  - {op: magnet, engage: false}
+  - {op: transfer, reagent: wash2, ul: "{wash_ul}", tips: std, new_tip: once, lclass: aqueous, dispense_at: top}
+  - {op: mix, ul: 300, cycles: 5, tips: wide, lclass: hmw_lysate, new_tip: per_sample}
+  - {op: magnet, engage: true, min: 2}
+  - {op: remove_supernatant, ul: 550, tips: std, lclass: aqueous}
+
+  # ---- Ethanol rinse ON magnet (no resuspension) ----
+  - {op: transfer, reagent: ethanol80, ul: "{etoh_ul}", tips: std, new_tip: once, lclass: ethanol, dispense_at: wall_away_from_magnet}
+  - {op: incubate, min: 0.5}
+  - {op: remove_supernatant, ul: 550, tips: std, lclass: ethanol}
+  - {op: remove_supernatant, ul: 30, tips: std, lclass: ethanol, z_offset: 0.3}   # residual ethanol
+  - {op: incubate, min: "{dry_min}"}
+
+  # ---- Elute ----
+  - {op: magnet, engage: false}
+  - {op: transfer, reagent: eb, ul: "{eb_ul}", tips: std, new_tip: once, lclass: aqueous, dispense_at: pellet}
+  - {op: set_temp, block: "{elute_temp}"}
+  - {op: wait_temp, block_min: "{elute_temp - 1}"}
+  - {op: incubate, min: "{elute_min / 2}"}
+  - {op: mix, ul: 40, cycles: 3, tips: wide, lclass: eluate, new_tip: per_sample}
+  - {op: incubate, min: "{elute_min / 2}"}
+  - {op: magnet, engage: true, min: 2}
+  - {op: transfer_eluate, ul: "{transfer_ul}", tips: wide, lclass: eluate}
+  - {op: set_temp, block: 0, cold: 6}
+  - {op: user_check, msg: "Extraction done. Close tubes. QC: Qubit dsDNA BR, NanoDrop 260/280 & 260/230, fragment length (TapeStation gDNA / Femto Pulse). Then manual library prep."}

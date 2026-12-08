@@ -1,0 +1,48 @@
+# Liquid classes. Flow rates in uL/s. Calibrate each class gravimetrically (Phase 2)
+# and replace `calib` with measured (nominal_uL -> plunger_uL) pairs.
+# HMW gDNA rule of thumb: wide-bore tips, <= 20 uL/s once DNA is released.
+default: &aqueous
+  aspirate_rate: 100
+  dispense_rate: 150
+  blowout_ul: 20          # leading air gap drawn before aspiration, expelled at end
+  trailing_air_ul: 5
+  pre_wet: false
+  delay_after_asp_s: 0.5
+  touch_off: true
+  calib: [[0, 0], [1000, 1000]]
+
+aqueous: *aqueous
+
+viscous_lysis:             # guanidinium / detergent lysis buffers
+  <<: *aqueous
+  aspirate_rate: 40
+  dispense_rate: 40
+  delay_after_asp_s: 2.0
+
+beads:                     # bead suspension: resuspend in reservoir before every aspirate
+  <<: *aqueous
+  aspirate_rate: 60
+  dispense_rate: 60
+  premix_cycles: 6
+  premix_ul: 800
+
+ethanol:                   # volatile, low surface tension: pre-wet + trailing air gap stops drips
+  <<: *aqueous
+  aspirate_rate: 80
+  dispense_rate: 120
+  pre_wet: true
+  trailing_air_ul: 15
+
+hmw_lysate:                # after lysis: shear-sensitive, viscous
+  <<: *aqueous
+  aspirate_rate: 15
+  dispense_rate: 15
+  blowout_ul: 0
+  delay_after_asp_s: 3.0
+  touch_off: false
+
+eluate:
+  <<: *aqueous
+  aspirate_rate: 10
+  dispense_rate: 10
+  delay_after_asp_s: 2.0

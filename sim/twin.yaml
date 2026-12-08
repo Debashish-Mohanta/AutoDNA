@@ -1,0 +1,47 @@
+# AutoDNA-Nano digital-twin parameters.
+# These are TOY MODELS for plausibility checks (volumes, bead handling, timing, geometry),
+# not yield predictions. Replace values marked MEASURE with your labware / kit numbers.
+
+sample:
+  cells_per_sample: 1.0e6      # override per sample with a `cells` column in the samples CSV
+  sample_ul: 200               # cell suspension in PBS loaded in S2 (protocol header)
+  dna_pg_per_cell: 6.6         # diploid human; mouse ~5.9
+
+tubes:                         # inner profile: conical / round bottom, then cylinder   // MEASURE
+  thermomag: {r_bottom: 1.5, r_cyl: 4.35, cone_h: 4.0}     # 2.0 mL Safe-Lock
+  cold_out:  {r_bottom: 1.0, r_cyl: 4.35, cone_h: 17.0}    # 1.5 mL LoBind (conical)
+tip: {r_end: 0.45, r_top: 3.6, length: 77.0}               # 1000 uL tip inner taper  // MEASURE
+
+kinetics:
+  lysis_k_hot_per_min: 0.2     # first-order release at >= lysis_temp-2 C (~95 % after 15 min)
+  lysis_rt_factor: 0.2         # relative rate below that temperature
+  lysis_min_buffer_fraction: 0.2
+  bind_tau_s: 90               # free DNA -> bead-bound while beads are suspended in binding buffer
+  bind_min_buffer_fraction: 0.25
+  capture_tau_s: 30            # magnet capture time constant (N52, 2 mL tube)
+  resuspend_per_volume: 0.5    # pellet fraction resuspended per dispensed tube-volume (magnet off)
+  elute_tau_hot_s: 150         # bound -> free in EB at >= elute_temp-2 C
+  elute_tau_rt_s: 600
+  elute_max: 0.85              # releasable fraction of bead-bound DNA
+  etoh_evap_film_ul_min: 2.0   # residual ethanol film / droplets (<40 uL, open tube)
+  etoh_evap_bulk_ul_min: 0.3
+
+checks:
+  starved_ul: 3                # air drawn after the tip lost liquid contact (warning above this)
+  max_residual_etoh_ul: 2      # ethanol left when EB is added
+  max_dry_factor: 2.0          # warn if a pellet sat dry longer than factor x protocol dry_min
+  bead_loss_warn_pct: 2.0      # warn if one supernatant removal discards more than this % of a tube's beads
+
+sequencing:                    # MinION Mk1D + R10.4.1 flow cell — simulated, see sequencing.py
+                               # defaults give ~20 Gb / 72 h (mid-range for MinION R10.4.1);
+                               # calibrate pores / occupancy / half-life against your own runs
+  run_hours: 72
+  pores_initial: 1500          # flow-cell check result (new R10.4.1 cells: ~1200-1700)
+  pore_half_life_h: 12
+  speed_bps: 400
+  occupancy_max: 0.6
+  unclassified_fraction: 0.07
+  genome_size_gb: 3.1          # human; mouse ~2.7
+  kits:                        # input per sample from the blueprint doc; times/recoveries approximate
+    SQK-RBK114.24: {input_ng_per_sample: 200,  prep_min: 60,  mean_read_kb: 6, load_target_ng: 800, recovery: 0.5}
+    SQK-NBD114.24: {input_ng_per_sample: 1000, prep_min: 180, mean_read_kb: 9, load_target_ng: 300, recovery: 0.3}

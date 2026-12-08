@@ -1,0 +1,34 @@
+# AutoDNA-Nano deck definition (deck-local mm; origin = front-left corner of deck plate)
+# Slot origin = front-left corner of the SBS footprint. Re-measure every slot with the
+# teaching jig after assembly and write the residuals into calibration.yaml.
+slots:
+  S1: {origin: [20, 50],  module: waste}          # front-left
+  S2: {origin: [156, 50], module: thermomag}      # front-centre  (samples)
+  S3: {origin: [292, 50], module: cold_out}       # front-right   (eluates, 4-8 degC)
+  S4: {origin: [20, 146], module: tips_wide}      # back-left     (1000 uL wide-bore)
+  S5: {origin: [156, 146], module: reservoir12}   # back-centre   (reagents)
+  S6: {origin: [292, 146], module: tips_std}      # back-right    (1000 uL standard)
+
+dry_zone_x_min: 432          # MinION Mk1D shelf + splash wall: gantry never enters
+tip_reach: 76.0              # tip end below cone bottom once seated (1000 uL tip) — MEASURE
+safe_z_tip: 140.0            # tip end must stay above this while travelling (open lids ~125)
+transit_lane_y: 120.0        # dirty tips travel in this Y lane (no open tubes underneath)
+
+labware:
+  tips_wide:   {type: tiprack, cols: 12, rows: 8, a1: [14.38, 74.24], pitch: 9.0, top_z: 88.0, engage: 9.0}
+  tips_std:    {type: tiprack, cols: 12, rows: 8, a1: [14.38, 74.24], pitch: 9.0, top_z: 88.0, engage: 9.0}
+  reservoir12: {type: reservoir, channels: 12, ch1: [14.38, 42.74], pitch: 9.0, top_z: 44.0, bottom_z: 3.5,
+                max_ml: 21.0, dead_ml: 1.0}
+  thermomag:   {type: tubes, n: 4, t1: [33.88, 37.74], pitch: 20.0, top_z: 108.0, bottom_z: 68.0,
+                magnet_side: [0, 1], max_ul: 2000}
+  cold_out:    {type: tubes, n: 4, t1: [33.88, 42.74], pitch: 20.0, top_z: 77.0, bottom_z: 39.0, max_ul: 1500}
+  waste:       {type: waste, trough: [95.0, 42.74], trough_z: 30.0,
+                strip_entry: [32.0, 62.0], strip_slot: [32.0, 46.74], strip_z: 70.0}
+
+reagents:          # reservoir channel -> reagent. Prepare per kit IFU; see doc §7.
+  1: lysis_pk      # lysis buffer + proteinase K, mixed fresh at setup
+  2: bead_bind     # magnetic beads in binding buffer, vortex at setup
+  3: wash1
+  4: wash2
+  5: ethanol80     # freshly made 80 % ethanol
+  6: eb            # 10 mM Tris-HCl pH 8.0 (no EDTA if going to ligation)

@@ -1,0 +1,5 @@
+flow_cell_id,kit,experiment_id,sample_id,barcode,alias
+FAX00000,SQK-NBD114.24,autodna_run,HK2_ctrl,barcode01,HK2_ctrl
+FAX00000,SQK-NBD114.24,autodna_run,HK2_TGFb,barcode02,HK2_TGFb
+FAX00000,SQK-NBD114.24,autodna_run,KO_org_d14,barcode03,KO_org_d14
+FAX00000,SQK-NBD114.24,autodna_run,WT_org_d14,barcode04,WT_org_d14
